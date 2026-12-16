@@ -358,8 +358,18 @@ relevance).
    conflicting instructions, delayed data, or other predefined
    deviations from nominal conditions.
 
-(Note.  To de defined what would be the method of determining the
-number and type of perturbations).
+   The number and types of perturbation scenarios should be
+   determined based on the nature of the benchmark task and the
+   operational conditions that the task is intended to represent.
+
+   For each perturbation scenario, the type, scope, magnitude,
+   timing, duration, and occurrence pattern of the perturbation,
+   where applicable, should be defined prior to benchmark execution.
+   Equivalent perturbation conditions should be applied when
+   comparing different SUTs.  The perturbation scenarios and their
+   associated parameters should be documented in the benchmark
+   report to facilitate reproducibility and comparability of
+   results.
 
 *  Retry success rate: it is the proportion of initially unsuccessful
    task executions that achieve successful completion after one or
