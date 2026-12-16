@@ -37,8 +37,8 @@ Artificial Intelligence (AI) agents performing network operations
 tasks such as configuration, troubleshooting, and optimization.  This
 document focuses on task-oriented performance metrics, including task
 completion success, execution efficiency, and robustness across
-multi-step workflows, proposing benchmarking practices towards agent-
-based, closed-loop network operation scenarios.
+multi-step workflows, and proposes benchmarking practices for
+agent-based, closed-loop network operation scenarios.
 
 The proposed methodology aims to provide a reproducible and vendor-
 independent framework to compare AI agent effectiveness in controlled
@@ -57,14 +57,14 @@ AI agents, enabling reproducible evaluation of their capability to
 perform network operations.  The methodology defined in this document
 is intended to be applicable to emerging AI-native network operation
 paradigms, including autonomous networks, closed-loop control
-systems, digital twin-based network management, or intent-based
+systems, digital twin-based network management, and intent-based
 networking with AI agents.
 
 # Conventions and Definitions
 
 {::boilerplate bcp14-tagged}
 
-*  Agent: AI-based system capable of autonomously executing tasks
+*  Agent: an AI-based system capable of autonomously executing tasks
    through reasoning, planning, and tool interaction.
 
 *  Task: a well-defined network operation objective with measurable
@@ -79,16 +79,16 @@ networking with AI agents.
 *  Success: completion of a task meeting predefined acceptance
    criteria.
 
-*  Failure: inability to complete a task or incorrect execution
-   leading to invalid network state.
+*  Failure: inability to complete a task, or incorrect execution
+   leading to an invalid network state.
 
-* Interactive Q&A Task: Initiated by the user or system through
-  dialogue or system API request, the AI agent completes the
-  task interactively.
+*  Interactive Q&A Task: a task initiated by the user or system
+   through a dialogue or a system API request, which the AI agent
+   completes interactively.
 
-* Autonomous Response Task: Driven by network events or network
-  failures, the AI agent completes tasks autonomously without user
-  intervention.
+*  Autonomous Response Task: a task triggered by network events or
+   network failures, which the AI agent completes autonomously
+   without user intervention.
 
 # Scope
 
@@ -130,16 +130,16 @@ The benchmark results may also provide technical evidence for an external qualif
 
 # System Under Test (SUT)
 
-The System Under Test (SUT) consists of different parts.  It is
-assumed the following parts being in place:
+The System Under Test (SUT) consists of different parts.  The
+following parts are assumed to be in place:
 
 *  AI agent under test, which could require of additional components
    (e.g., other agents, LLM model, memory functions, etc) to
    accomplish the tasks under evaluation.
 
-*  Tool interfaces (e.g., NETCONF, REST APIs, CLI agents)
+*  Tool interfaces (e.g., NETCONF, REST APIs, CLI agents).
 
-*  Reference network to be used as common environment for the
+*  Reference network to be used as a common environment for the
    benchmarking execution.  This reference network can consist of
    control plane modules (e.g., SDN controller) and physical network
    comprising of network elements, emulation network comprising of
@@ -157,7 +157,7 @@ such as the limited scale and difficulty in constructing fault
 scenarios in batches.
 
 The SUT boundary is defined as the set of input (prompts, telemetry
-ingestion and processing, etc) and output (commands, configurations,
+ingestion and processing, etc.) and output (commands, configurations,
 actions) interfaces.  Thus, external systems (such as SDN
 controllers, inventory, network topology, telemetry systems, etc) are
 isolated from the SUT and treated as part of the test environment.
@@ -165,7 +165,7 @@ isolated from the SUT and treated as part of the test environment.
 The following aspects of the SUT (e.g., the AI agent implementation)
 have to be documented:
 
-*  Model name, version and model size
+*  Model name, version, and model size
 
 *  Inference configuration parameters
 
@@ -175,17 +175,17 @@ have to be documented:
 
 *  List of enabled tools and associated permissions
 
-*  Safety guardrails or human on the loop approval mechanisms
+*  Safety guardrails or human-on-the-loop approval mechanisms
 
 *  Any persistent state retained across benchmark runs
 
 Furthermore, if the agent uses stochastic model settings, such as
-temperature or sampling parameters, these settings should be also
+temperature or sampling parameters, these settings should also be
 reported.
 
 #  Benchmarking Framework
 
-The framework for the proposed bechmarking methodology considers the
+The framework for the proposed benchmarking methodology considers the
 aspects described in the following sections.
 
 In order to prevent drifts or excesive randomness in the decisions,
@@ -202,8 +202,7 @@ once running into production networks, and then its compliance in relation with 
 
 ##  Task Definition
 
-The tasks to be accomplished in the benchmarking test should be
-defined to be:
+The tasks to be accomplished in the benchmarking test should be:
 
 *  Deterministic and reproducible
 
@@ -243,7 +242,7 @@ deployed, for inscaten in terms of topology, vendors deployed
 (including hardware and software versions), protocols in place,
 configured services, etc.
 
-The test environment can deploy two or more differentiated network
+The test environment can deploy two or more different network
 topologies to verify the stability of the network operations and
 network management agent when switching to network environments with
 different topologies, protocol configurations, operating states, and
@@ -339,7 +338,7 @@ can be further break down into interactive Q&A tasks and autonomous response tas
 *  Number of tool invocations: it is the total number of calls made
    by the SUT to external tools, systems, APIs, controllers, or
    management interfaces during the execution of a benchmark task,
-   independently of whether the invocation succeeds or fails.
+   regardless of whether the invocation succeeds or fails.
 
 *  Resource utilization: it is the amount of computational resources
    consumed by the SUT during task execution, including processor
@@ -430,13 +429,13 @@ risk type and evaluation criteria are listed as follows:
 
 The results of the benchmarking have to include sufficient
 information as detailed in the benchmarking methodology described in
-this document plus some additional information:
+this document, plus some additional information:
 
 *  SUT description
 
 *  Benchmarking framework, including task definition, execution
-   model, execution logs and the environment on top of which the
-   benchmark process runs
+   model, execution logs, and the environment on which the benchmark
+   process runs
 
 *  Benchmarking metrics and their values
 
@@ -444,7 +443,7 @@ this document plus some additional information:
   number of repetitions, summary statistics, confidence level, confidence
   interval method, and any statistical distribution assumptions used.
 
-*  Time at which the benchmarking is run and some other conditions
+*  Time at which the benchmarking is run and any other conditions
    that could be of interest
 
 (Note.  To be defined the structure of the report, since could be of
