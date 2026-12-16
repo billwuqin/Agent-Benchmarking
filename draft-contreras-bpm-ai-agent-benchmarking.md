@@ -365,7 +365,18 @@ number and type of perturbations).
    task executions that achieve successful completion after one or
    more retries permitted by the benchmark procedure.
 
-(Note.  To be defined the number of retries).
+   The maximum number of permitted retries per task and the
+   conditions under which retries are allowed should be defined prior
+   to benchmark execution and applied consistently across SUTs.
+   Task-level retries permitted by the benchmark procedure should be
+   distinguished from internal retries performed by the SUT within a
+   task execution.
+
+   The benchmark procedure should specify whether a retry is
+   performed from the initial task state or from an intermediate
+   state resulting from a previous attempt.  The retry conditions
+   should be documented in the benchmark report to facilitate
+   reproducibility and comparability of results.
 
 *  Stability across multiple runs: it is the degree of consistency of
    the benchmark results obtained from repeated executions of the
